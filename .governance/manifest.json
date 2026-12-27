@@ -74,7 +74,8 @@
           "scripts/install-agent-hosts.sh",
           "scripts/runtime.sh",
           "wellmanifest_governance.py",
-          "worktree-guard.yaml"
+          "worktree-guard.yaml",
+          "errors/**"
         ]
       },
       "infrastructure": {
