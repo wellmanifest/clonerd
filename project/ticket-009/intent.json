@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-009",
+  "summary": "Add read-only DockURI manifest and live conformance tests",
+  "workstream": "standard",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-009/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/dockuri.json",
+    "tests/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "7ef3a1843a47ecf38d53d175dc747859f1d3719a",
+    "targetBranch": "main",
+    "outcome": "Add closed read-only DockURI manifest (standard/dockuri.json) declaring 4 clonerd_* pure/read operations with grants_execution_authority=false and live signature/invocation conformance tests.",
+    "nonGoals": [
+      "Do not modify standard/conformance.py or profiles/clonerd.v1.json",
+      "No runtime dependency additions"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Expose existing offline pure/read functions from standard/conformance.py via wellmanifest.dockuri/manifest/v1 catalog metadata without granting execution authority.",
+      "components": [
+        {
+          "name": "clonerd-dockuri-manifest",
+          "paths": [
+            "standard/dockuri.json",
+            "tests/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket branch commit or close the pull request before merge."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check tests/test_dockuri_manifest.py",
+          "python3 -B -m unittest discover -s tests -p 'test_*.py' -v"
+        ],
+        "evidence": "project/ticket-009/README.md"
+      }
+    ]
+  }
+}

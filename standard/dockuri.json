@@ -1,0 +1,88 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-clonerd",
+  "repository": "https://github.com/wellmanifest/clonerd",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "clonerd_read",
+      "name": "clonerd_read",
+      "uri": "proc://wellmanifest-clonerd/document/read/v1",
+      "desc": "Read a regular non-symlink JSON file strictly while rejecting duplicates and surrogates.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:read",
+      "tags": ["clonerd", "read", "json"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string"}
+        }
+      },
+      "outputSchema": {}
+    },
+    {
+      "id": "clonerd_validate",
+      "name": "clonerd_validate",
+      "uri": "proc://wellmanifest-clonerd/profile/validate/v1",
+      "desc": "Validate a CloneRD profile document against the pinned Draft 2020-12 schema.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate",
+      "tags": ["clonerd", "profile", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile"],
+        "properties": {
+          "profile": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "clonerd_presentation",
+      "name": "clonerd_presentation",
+      "uri": "proc://wellmanifest-clonerd/ui/presentation/v1",
+      "desc": "Compute the reference non-authoritative presentation state for a session mode.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:presentation",
+      "tags": ["clonerd", "ui", "presentation"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["authenticated", "mode"],
+        "properties": {
+          "authenticated": {"type": "boolean"},
+          "mode": {"type": "string", "enum": ["demo", "user", "auto"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "clonerd_unique_object",
+      "name": "clonerd_unique_object",
+      "uri": "proc://wellmanifest-clonerd/json/unique-object/v1",
+      "desc": "Build a dictionary from JSON object pairs while failing closed on duplicate keys.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:unique_object",
+      "tags": ["clonerd", "json", "parse"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["pairs"],
+        "properties": {
+          "pairs": {"type": "array"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
